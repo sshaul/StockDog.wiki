@@ -49,8 +49,8 @@
                  },...]
                ```
          * Error Response:
-            * 400: Request URL was formatted incorrectly 
-            * 404: 3rd Party Stock Data API failed or ticker is invalid/unsupported
+            * `400`: Request URL was formatted incorrectly 
+            * `404`: 3rd Party Stock Data API failed or ticker is invalid/unsupported
 
    * `/api/stock/buy/:ticker`
       * `POST`
@@ -64,7 +64,7 @@
                ```
          * Success Response: `200 OK`
          * Error Response:
-            * 400: User has insufficient buying power to make the purchase 
+            * `400`: User has insufficient buying power to make the purchase 
 
    * `/api/stock/sell/:ticker`
       * `POST`
@@ -78,4 +78,4 @@
                ```
          * Success Response: `200 OK`
          * Error Response:
-            * 400: User has insufficient shares to make the sale
+            * `400`: User has insufficient shares to make the sale
