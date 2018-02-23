@@ -21,16 +21,16 @@
          * Data Params: buyPower, userId
             * *Example*:
                ```
-               [{"userId": 1, // id of user this portfolio belongs to
+               { "userId": 1, // id of user this portfolio belongs to
                  "buyPower": 600, // value in dollars of the portfolio's initial worth
-                 },...]
+               }
                ```
          * Success Response: `200 OK`
          * Error Response:
 
 2. `/api/stock/`
    * `api/stock/:ticker/history/:length`
-      * GET
+      * `GET`
          * URL Params: 
             * ticker = symbol of stock to query for
             * length = duration of which to obtain stock history for (supported options are listed below)
@@ -52,4 +52,30 @@
             * 400: Request URL was formatted incorrectly 
             * 404: 3rd Party Stock Data API failed or ticker is invalid/unsupported
 
-   
+   * `/api/stock/buy/:ticker`
+      * `POST`
+         * Data Params: shareCount, sharePrice, portfolioId
+            * *Example*:
+               ```
+               { "shareCount": 1, // number of shares the user would like to purchase
+	         "sharePrice": 10, // price at which user is purchasing the stock
+	         "portfolioId": 1 // id of portfolio in which the purchased stocks will be part of
+               }
+               ```
+         * Success Response: `200 OK`
+         * Error Response:
+            * 400: User has insufficient buying power to make the purchase 
+
+   * `/api/stock/sell/:ticker`
+      * `POST`
+         * Data Params: shareCount, sharePrice, portfolioId
+            * *Example*:
+               ```
+               { "shareCount": 1, // number of shares the user would like to sell
+	         "sharePrice": 10, // price at which user is selling the stock
+	         "portfolioId": 1 // id of portfolio in which money from the sale will be credited
+               }
+               ```
+         * Success Response: `200 OK`
+         * Error Response:
+            * 400: User has insufficient shares to make the sale
