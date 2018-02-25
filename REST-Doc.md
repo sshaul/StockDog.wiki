@@ -16,6 +16,9 @@
                  },...]
                ```
          * Error Response:
+         * Notes: If a user owns no stocks, a list of one JSON object is returned. It will only have the buying power and no other fields.
+         * *Example*:
+               ``` [{"shareCount": null, "avgCost": null, "ticker": null, "buyPower": 1000.00}] ```
 
       * `POST`
          * Data Params: buyPower, userId
