@@ -44,7 +44,7 @@
          * Data Params: value
             * *Example*:
                ```
-               { "value": 101.43} // current net worth of portfolio 
+               { "value": 101.43 } // current net worth of portfolio 
                ```
          * Success Response: `200 OK`
          * Error Response:
