@@ -28,6 +28,27 @@
          * Success Response: `200 OK`
          * Error Response:
 
+   * `/api/portfolio/:id/history`
+      * `GET`
+         * URL Params: id = id of portfolio in database
+         * Success Response: Returns list of JSON objects (one object per day the portfolio has existed)
+            * *Example*: 
+               ```
+               [{"value": 101.43, // net worth of portfolio at the recorded date
+                 "day": "2018-02-25", // date of recorded datapoint
+                 },...]
+               ```
+         * Error Response:
+
+      * `POST`
+         * Data Params: value
+            * *Example*:
+               ```
+               { "value": 101.43} // current net worth of portfolio 
+               ```
+         * Success Response: `200 OK`
+         * Error Response:
+
 2. `/api/stock/`
    * `api/stock/:ticker/history/:length`
       * `GET`
