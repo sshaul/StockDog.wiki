@@ -16,7 +16,17 @@
               "userId": 100 // id of user who owns the portfolio
               },...]
             ```
-      * Error Response::
+      * Error Response:
+   * `POST`
+      * Data Params: buyPower, userId
+         * *Example*:
+            ```
+            { "userId": 1, // id of user this portfolio belongs to
+              "buyPower": 600, // value in dollars of the portfolio's initial worth
+            }
+            ```
+      * Success Response: `200 OK`
+      * Error Response:
    * `/api/portfolio/:id`
       * `GET`
          * URL Params: id = id of portfolio in database
@@ -33,17 +43,6 @@
          * Notes: If a user owns no stocks, a list of one JSON object is returned. It will only have the buying power and no other fields.
             * *Example*:
                ``` [{"shareCount": null, "avgCost": null, "ticker": null, "buyPower": 1000.00}] ```
-
-      * `POST`
-         * Data Params: buyPower, userId
-            * *Example*:
-               ```
-               { "userId": 1, // id of user this portfolio belongs to
-                 "buyPower": 600, // value in dollars of the portfolio's initial worth
-               }
-               ```
-         * Success Response: `200 OK`
-         * Error Response:
 
    * `/api/portfolio/:id/history`
       * `GET`
