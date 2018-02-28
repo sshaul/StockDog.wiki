@@ -103,9 +103,17 @@
          * Success Response: `200 OK`
          * Error Response:
             * `400`: User has insufficient shares to make the sale
-3. '/register/'
-   * 'POST'
+3. `/register/`
+   * `POST`
       * Data Params: firstName, lastName, email, password
          * *Example*:
-           
-
+             ```
+             { "firstName": "stock", //first name
+               "lastName": "dog", //last name
+               "email": "stockdog@gmail.com", //any email for account; each email can only have one account
+               "password": "temp", //password hashed in backend
+              }
+              ```
+         * Success Response: `200 {}`
+         * Error Response:
+            * `401`: User already has an account
