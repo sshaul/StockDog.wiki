@@ -3,6 +3,20 @@
 > The aim of this document is to outline the different endpoints of our REST API and how to interact with them. The sections below are divided first by the endpoint, then the different methods available.
 
 1. `/api/portfolio`
+   * `GET`
+      * Query Params: userId = id of user to return portfolios of
+         * *Examples*:
+            * `/api/portfolio?userId=1` = returns all portfolios owned by user with id 1
+            * `/api/portfolio` = returns all portfolios of every user
+      * Success Response: Returns list of JSON objects (one object per every portfolio owned by user)
+      * *Example*:
+            ```
+            [{"id": 3, // number of shares owned by portfolio
+              "buyPower": 499.45, // portfolio's remaining buying power (money not invested in any stock)
+              "userId": 100 // id of user who owns the portfolio
+              },...]
+            ```
+      * Error Response::
    * `/api/portfolio/:id`
       * `GET`
          * URL Params: id = id of portfolio in database
@@ -11,7 +25,7 @@
                ```
                [{"shareCount": 3, // number of shares owned by portfolio
                  "ticker": "AMD", // ticker of stock symbol described by json object
-                 "buyPower": 499.45, // user's remaining buying power (money not invested in any stock)
+                 "buyPower": 499.45, // portfolio's remaining buying power (money not invested in any stock)
                  "avgCost": 100 // average cost of which this stock was purchased
                  },...]
                ```
