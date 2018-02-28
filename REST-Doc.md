@@ -103,3 +103,9 @@
          * Success Response: `200 OK`
          * Error Response:
             * `400`: User has insufficient shares to make the sale
+3. '/register/'
+   * 'POST'
+      * Data Params: firstName, lastName, email, password
+         * *Example*:
+           
+
