@@ -117,3 +117,16 @@
          * Success Response: `200 {}`
          * Error Response:
             * `401`: User already has an account
+4. `/user/login`
+   * `POST`
+      * Data Params: username, password
+         * *Example*:
+            ```
+            { "email": "stockdog@gmail.com", //username is user's email that they registered with
+              "password": "temp" 
+            }
+            ```
+         * Success Response: `200 {'userId': id, 'token': token}`
+         * Error Response:
+            * `401`: Username does not exist
+            * `401`: Password is incorrect
