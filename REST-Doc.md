@@ -18,10 +18,11 @@
             ```
       * Error Response:
    * `POST`
-      * Data Params: buyPower, userId
+      * Data Params: name, buyPower, userId
          * *Example*:
             ```
-            { "userId": 1, // id of user this portfolio belongs to
+            { "name" : "nothingbutcrypto", // name of portfolio
+              "userId": 1, // id of user this portfolio belongs to
               "buyPower": 600, // value in dollars of the portfolio's initial worth
             }
             ```
@@ -116,21 +117,22 @@
          * Success Response: `200 OK`
          * Error Response:
             * `400`: User has insufficient shares to make the sale
-3. `/register/`
+
+3. `/api/user`
    * `POST`
       * Data Params: firstName, lastName, email, password
          * *Example*:
              ```
-             { "firstName": "stock", //first name
-               "lastName": "dog", //last name
-               "email": "stockdog@gmail.com", //any email for account; each email can only have one account
-               "password": "temp", //password hashed in backend
+             { "firstName": "stock", // first name of user
+               "lastName": "dog", // last name of user
+               "email": "stockdog@gmail.com", // email (must be unique)
+               "password": "temp", // password of user (hashed in backend)
               }
               ```
-         * Success Response: `200 {}`
+         * Success Response: `200 OK`
          * Error Response:
-            * `401`: User already has an account
-4. `/user/login`
+
+4. `/api/login`
    * `POST`
       * Data Params: username, password
          * *Example*:
@@ -139,7 +141,44 @@
               "password": "temp" 
             }
             ```
-         * Success Response: `200 {'userId': id, 'token': token}`
+         * Success Response: Returns JSON objet of userId and session token
+            * *Example* 
+               ```
+               { "userId": 1, 
+                 "token": 409cd6281b5b1f555c0bf3bcb6701cf303e10ec32c5f6ca50ec894674e3f1884
+               }
+               ```
          * Error Response:
             * `401`: Username does not exist
             * `401`: Password is incorrect
+
+4. `/api/nuke`
+   * `POST`
+      * Data Params: resetIncrement
+         * *Example*:
+            ```
+            { "resetIncrement": true } // boolean that determines if auto increment is reset to 1 in database
+            ```
+      * Success Response: `200 OK`
+      * Error Response:
+      * Notes: Be careful with using this endpoint, it deletes all data from the database
+
+5. `/api/seed`
+   * `POST`
+      * Data Params: None
+      * Success Response: `200 OK`
+      * Error Response:
+      * Notes: Run `/api/nuke` before running `/api/seed` every time. This endpoint populates the database with dummy data.
+
+6. `/api/watchlist`
+   * `POST`
+      * Data Params: portfolioId, ticker
+         * *Example*:
+            ```
+            { "portfolioId": 1, // id of portfolio where ticker should be added to watchlist
+              "ticker" : "AMD" // ticker of stock to be added to watchlist
+            ```
+      * Success Response: `200 OK`
+      * Error Response:
+         * `400`: Portfolio already has ticker as part of watchlist. Duplicates aren't allowed.
+
