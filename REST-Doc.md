@@ -11,9 +11,9 @@
       * Success Response: Returns list of JSON objects (one object per every portfolio owned by user)
       * *Example*:
             ```
-            [{"id": 3, // number of shares owned by portfolio
-              "buyPower": 499.45, // portfolio's remaining buying power (money not invested in any stock)
-              "userId": 100 // id of user who owns the portfolio
+            [{ "id": 3, // number of shares owned by portfolio
+               "buyPower": 499.45, // portfolio's remaining buying power (money not invested in any stock)
+               "userId": 100 // id of user who owns the portfolio
               },...]
             ```
       * Error Response:
@@ -34,10 +34,10 @@
          * Success Response: Returns list of JSON objects (one object per every ticker owned by portfolio)
             * *Example*: 
                ```
-               [{"shareCount": 3, // number of shares owned by portfolio
-                 "ticker": "AMD", // ticker of stock symbol described by json object
-                 "buyPower": 499.45, // portfolio's remaining buying power (money not invested in any stock)
-                 "avgCost": 100 // average cost of which this stock was purchased
+               [{ "shareCount": 3, // number of shares owned by portfolio
+                  "ticker": "AMD", // ticker of stock symbol described by json object
+                  "buyPower": 499.45, // portfolio's remaining buying power (money not invested in any stock)
+                  "avgCost": 100 // average cost of which this stock was purchased
                  },...]
                ```
          * Error Response:
@@ -51,8 +51,8 @@
          * Success Response: Returns list of JSON objects (one object per day the portfolio has existed)
             * *Example*: 
                ```
-               [{"value": 101.43, // net worth of portfolio at the recorded date
-                 "day": "2018-02-25", // date of recorded datapoint
+               [{ "value": 101.43, // net worth of portfolio at the recorded date
+                  "day": "2018-02-25", // date of recorded datapoint
                  },...]
                ```
          * Error Response:
@@ -81,9 +81,9 @@
          * Success Response: Returns list of JSON objects (one object per data point)
             * Example: 
                ```
-               [{"epochTime": 3, // time of datapoint in milliseconds since 1970
-                 "time": "2018-01-23", // date(time) of datapoint (returns **date** for lengths of month and year,  returns **datetime** for lengths of day and week)
-                 "price": 12.8200, // price of stock at time of datapoint
+               [{ "epochTime": 3, // time of datapoint in milliseconds since 1970
+                  "time": "2018-01-23", // date(time) of datapoint (returns **date** for lengths of month and year,  returns **datetime** for lengths of day and week)
+                  "price": 12.8200, // price of stock at time of datapoint
                  },...]
                ```
          * Error Response:
@@ -127,7 +127,7 @@
                "lastName": "dog", // last name of user
                "email": "stockdog@gmail.com", // email (must be unique)
                "password": "temp", // password of user (hashed in backend)
-              }
+             }
               ```
          * Success Response: `200 OK`
          * Error Response:
@@ -177,6 +177,7 @@
             ```
             { "portfolioId": 1, // id of portfolio where ticker should be added to watchlist
               "ticker" : "AMD" // ticker of stock to be added to watchlist
+            }
             ```
       * Success Response: `200 OK`
       * Error Response:
