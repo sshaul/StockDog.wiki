@@ -160,8 +160,8 @@
               "userId": 1 //some integer that is in the user database 
             }
             ```
-        * Success Response: Returns Response message stating that token has been removed and user has been logged 
-          out
+        * Success Response: `200 OK` 
+            *Returns Response message stating that token has been removed and user has been logged out
         * Error Response:
             * `500`: Token cannot be removed because token doesn't exist for that user.
 
@@ -196,3 +196,17 @@
       * Error Response:
          * `400`: Portfolio already has ticker as part of watchlist. Duplicates aren't allowed.
 
+9. `/api/league`
+   * `POST`
+      * Data Params: name, start, end, startPos, inviteCode, ownerId
+         * *Example*:
+            ```
+            { "name": "League1", //league name
+              "start": "2018/04/20", //start date given in date format
+              "end": "2018/05/20", //could also be null
+              "startPos": 1000.00, //starting buy power
+              "ownerId": 1 //who owns/started the league
+            }
+            ```
+      * Success Response: `200 OK' Returns string of invite code
+      * Error Response: None
