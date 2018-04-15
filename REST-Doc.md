@@ -208,7 +208,7 @@
                "ticker": "BTC" // symbol of stock that the watchlist item tracks
              },...]
          ```
-   * `/api/watchlist/:watchlistId
+   * `/api/watchlist/:watchlistId`
       * `DELETE`
          * Data Params: None
          * Success Response: `200 OK`
@@ -216,6 +216,21 @@
       
 
 9. `/api/league`
+   * `GET`
+      * Query Params: None
+      * Success Response: Returns list of JSON objects (one object per league)
+      * *Example*:
+         ```
+            [{ "id": 3, // id of league
+               "name": "stockDAWGS" // name of league
+               "start": "2018-02-25" // date at which the league begins
+               "end": "2018-02-26" // date at which the league ends
+               "startPos": 5000.00 // buying power at which all league members begin at
+               "inviteCode": 2AB1HW // code used by users to join the league
+               "ownerId": 6 // id of user who created the league
+         ```
+      * Error Response:
+
    * `POST`
       * Data Params: name, start, end, startPos, inviteCode, ownerId
          * *Example*:
