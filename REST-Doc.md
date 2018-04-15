@@ -174,7 +174,7 @@
             ```
       * Success Response: `200 OK`
       * Error Response:
-      * Notes: Be careful with using this endpoint, it deletes all data from the database
+      * Notes: Be careful with using this endpoint, it deledtes all data from the database
 
 7. `/api/seed`
    * `POST`
@@ -208,6 +208,12 @@
                "ticker": "BTC" // symbol of stock that the watchlist item tracks
              },...]
          ```
+   * `/api/watchlist/:watchlistId
+      * `DELETE`
+         * Data Params: None
+         * Success Response: `200 OK`
+         * Note: This API will always return a `200 OK`. If the requested item to be deleted exists, then the item will be deleted. If it doesn't exist, then nothing will be done.
+      
 
 9. `/api/league`
    * `POST`
