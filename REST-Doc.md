@@ -151,8 +151,21 @@
          * Error Response:
             * `401`: Username does not exist
             * `401`: Password is incorrect
+5. `/api/logout`
+   * `DELETE`
+      * Data Params: token, userId
+         * *Example*:
+             ```
+            { "token": "", //sequence of characters
+              "userId": 1 //some integer that is in the user database 
+            }
+            ```
+        * Success Response: Returns Response message stating that token has been removed and user has been logged 
+          out
+        * Error Response:
+            * `500`: Token cannot be removed because token doesn't exist for that user.
 
-4. `/api/nuke`
+6. `/api/nuke`
    * `POST`
       * Data Params: resetIncrement
          * *Example*:
@@ -163,14 +176,14 @@
       * Error Response:
       * Notes: Be careful with using this endpoint, it deletes all data from the database
 
-5. `/api/seed`
+7. `/api/seed`
    * `POST`
       * Data Params: None
       * Success Response: `200 OK`
       * Error Response:
       * Notes: Run `/api/nuke` before running `/api/seed` every time. This endpoint populates the database with dummy data.
 
-6. `/api/watchlist`
+8. `/api/watchlist`
    * `POST`
       * Data Params: portfolioId, ticker
          * *Example*:
