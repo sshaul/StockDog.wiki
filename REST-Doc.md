@@ -235,11 +235,11 @@
       * Data Params: name, start, end, startPos, inviteCode, ownerId
          * *Example*:
             ```
-            { "name": "League1", //league name
-              "start": "2018/04/20", //start date given in date format
-              "end": "2018/05/20", //could also be null
-              "startPos": 1000.00, //starting buy power
-              "ownerId": 1 //who owns/started the league
+            { "name": "League1", // league name
+              "start": "2018/04/20", // start date given in date format
+              "end": "2018/05/20", // could also be null
+              "startPos": 1000.00, // starting buy power
+              "ownerId": 1 // who owns/started the league
             }
             ```
       * Success Response: `200 OK' Returns string of invite code
