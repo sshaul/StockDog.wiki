@@ -161,7 +161,7 @@
             }
             ```
         * Success Response: `200 OK` 
-            *Returns Response message stating that token has been removed and user has been logged out
+            * Returns Response message stating that token has been removed and user has been logged out
         * Error Response:
             * `500`: Token cannot be removed because token doesn't exist for that user.
 
