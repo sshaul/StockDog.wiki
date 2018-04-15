@@ -137,7 +137,7 @@
       * Data Params: username, password
          * *Example*:
             ```
-            { "email": "stockdog@gmail.com", //username is user's email that they registered with
+            { "email": "stockdog@gmail.com", // username is user's email that they registered with
               "password": "temp" 
             }
             ```
@@ -156,8 +156,8 @@
       * Data Params: token, userId
          * *Example*:
              ```
-            { "token": "", //sequence of characters
-              "userId": 1 //some integer that is in the user database 
+            { "token": "", // sequence of characters
+              "userId": 1 // some integer that is in the user database 
             }
             ```
         * Success Response: `200 OK` 
