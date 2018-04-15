@@ -195,6 +195,19 @@
       * Success Response: `200 OK`
       * Error Response:
          * `400`: Portfolio already has ticker as part of watchlist. Duplicates aren't allowed.
+   * `GET`
+      * Query Params: portfolioId = id of portfolio to return watchlistItems for
+         * *Examples*:
+            * `/api/watchlist?portfolioId=3` = returns all watchlist items owned by portfolio with id 3
+            * `/api/watchlist` = returns all watchlist items for all portfolios (this is a pretty useless operation and needs to be removed)
+      * Success Response: Returns list of JSON objects (one object per item on the portfolio's watchlist)
+      * *Example*:
+         ```
+            [{ "id": 3, // id of watchlist item
+               "portfolioId": 4, // id of the portfolio to which the watchlist item belongs to
+               "ticker": "BTC" // symbol of stock that the watchlist item tracks
+             },...]
+         ```
 
 9. `/api/league`
    * `POST`
