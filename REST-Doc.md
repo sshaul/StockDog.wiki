@@ -229,3 +229,27 @@
             ```
       * Success Response: `200 OK' Returns string of invite code
       * Error Response: None
+
+10. `/api/transaction`
+   * `GET`
+      * Query Params:
+         * leagueId = id of league of which to return transactions for
+         * portfolioId = id of portfolio of which to return transactions for
+         * *Examples*:
+            * `/api/transaction` = returns all transactions of every portfolio
+            * `/api/transaction?portfolioId=2` = returns all transactions of portfolio with id 2
+            * `/api/transaction?leagueId=5` = returns all transactions within league of id 5
+      * Success Response: Returns list of JSON objects (one object per transaction)
+      * *Example*:
+         ```
+         [{ "id": 3, // id of transaction
+            "sharePrice": 30.15, // price at which individual shares were purchased/sold
+            "shareCount": 7, // number of shares were purchased/sold
+            "isBuy": 1, // boolean value where 1 means the transaction describes a BUY and 0 means transaction describes a SALE
+            "datetime": 2018-02-25, // datetime at which the transaction was performed
+            "portfolioId": 2, // id of portfolio to which the transaction belongs to
+            "ticker": "MSFT", // ticker of stock which was purchased/sold
+            "leagueId": 1, // id of league to which the transaction was a part of
+          },...]
+         ```
+      * Error Response:
