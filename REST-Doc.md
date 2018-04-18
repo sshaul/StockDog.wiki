@@ -10,24 +10,36 @@
             * `/api/portfolio` = returns all portfolios of every user
       * Success Response: Returns list of JSON objects (one object per every portfolio owned by user)
       * *Example*:
-            ```
+
+            
             [{ "id": 3, // number of shares owned by portfolio
                "buyPower": 499.45, // portfolio's remaining buying power (money not invested in any stock)
-               "userId": 100 // id of user who owns the portfolio
-              },...]
-            ```
+               "userId": 100, // id of user who owns the portfolio
+               "nickname" : "techport", // name of the portfolio
+               "league" : "legends league", // name of the league
+               "start": "2018-02-25" // date at which the league begins
+               "end": "2018-02-26" // date at which the league ends
+               "startPos": 5000.00 // buying power at which all league members begin at
+             },...]
+            
       * Error Response:
    * `POST`
-      * Data Params: name, buyPower, userId
+      * Data Params: name, buyPower, userId, leagueId (optional), inviteCode (mandatory if leagueId is provided)
          * *Example*:
             ```
             { "name" : "nothingbutcrypto", // name of portfolio
               "userId": 1, // id of user this portfolio belongs to
-              "buyPower": 600, // value in dollars of the portfolio's initial worth
+              "buyPower": 600, // value in dollars of the portfolio's initial worth,
+
+              // optional
+              "leagueId" : 3 // id of league which user wants to join
+              "inviteCode" : "TJA36N" // 6 character token that gives user permission to join the league
             }
             ```
       * Success Response: `200 OK`
-      * Error Response:
+      * Error Responses:
+         * 400: "Invite code was not provided to join league" - triggered when leagueId is provided but no inviteCode
+         * 400: "Invite code does not match the league's invite code" - triggered when inviteCode doesn't match the league's inviteCode
    * `/api/portfolio/:id`
       * `GET`
          * URL Params: id = id of portfolio in database
