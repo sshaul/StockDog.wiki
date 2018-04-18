@@ -228,6 +228,7 @@
                "startPos": 5000.00 // buying power at which all league members begin at
                "inviteCode": 2AB1HW // code used by users to join the league
                "ownerId": 6 // id of user who created the league
+             },...]
          ```
       * Error Response:
 
