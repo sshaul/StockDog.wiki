@@ -165,10 +165,10 @@
             * `401`: Password is incorrect
 5. `/api/logout`
    * `DELETE`
-      * Data Params: token, userId
+      * Data Params: userId
          * *Example*:
              ```
-            { "token": "", // sequence of characters
+            { 
               "userId": 1 // some integer that is in the user database 
             }
             ```
