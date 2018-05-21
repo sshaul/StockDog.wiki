@@ -227,7 +227,10 @@
 
 9. `/api/league`
    * `GET`
-      * Query Params: None
+      * Query Params: invite = inviteCode of league to return information of
+         * Examples:
+            * /api/league?invite=R3GH13 = returns league info for league with invite code R3GH13
+            * /api/portfolio = returns all leagues
       * Success Response: Returns list of JSON objects (one object per league)
       * *Example*:
          ```
@@ -256,40 +259,21 @@
       * Success Response: `200 OK' Returns string of invite code
       * Error Response: None
 
-   * `/api/league/:inviteCode`
+   * `api/league/:id`
       * `GET`
-         * URL Params: inviteCode = invite code of the league to query for.
-         * Success Response: Returns a JSON object
-         * *Example*:
-           ```
-           { "id": 1
-             "name": "League 1",
-             "start": "2018/04/20", // start date given in date format 
-             "end": "2018/05/20", // could also be null
-             "startPos": 1000.00, // starting buy power
-             "ownerId": 1 // who owns/started the league
-           }
-           ```
-        * Error Response:
-           * `400`: No league exists with that invite code.
-    * `/api/league/info/:id`
-       * `GET`
-         * URL Params: id = id of the league to query for.
-         * Success Response: Returns a JSON object
-         * *Example*:
-           ```
-           { "name": "League 1",
-             "start": "2018/04/20", // start date given in date format 
-             "end": "2018/05/20", // could also be null
-             "startPos": 1000.00, // starting buy power
-             "inviteCode": "ABCDEF", //6 digit invite code
-             "ownerId": 1 // who owns/started the league
-           }
-           ```
-        * Error Response:
-           * `400`: No league with that id exists.
+         * URL Params: id = id of the league
+         * Success Response: Returns JSON object representing the league
+            * *Example*:
+               ```
+               { "name": "League1", // league name
+                 "start": "2018/04/20", // start date given in date format
+                 "end": "2018/05/20", // could also be null
+                 "startPos": 1000.00, // starting buy power
+                 "ownerId": 1 // who owns/started the league
+               }
+               ```
 
-   * `api/league/members/:id`
+   * `api/league/:id/members`
       * `GET`
          * URL Params: id = id of the league whose members are being queried for.
          * Success Response: Returns list of JSON objects (one object per member)
