@@ -240,7 +240,7 @@
                "ownerId": 6 // id of user who created the league
              },...]
          ```
-      * Error Response:
+      * Error Response: None
 
    * `POST`
       * Data Params: name, start, end, startPos, inviteCode, ownerId
@@ -255,6 +255,23 @@
             ```
       * Success Response: `200 OK' Returns string of invite code
       * Error Response: None
+
+   * `/api/league/:inviteCode`
+      * `GET`
+         * URL Params: inviteCode = invite code of the league to query for.
+         * Success Response: Returns a JSON object
+         * *Example*:
+           ```
+           { "id": 1
+             "name": "League 1",
+             "start": "2018/04/20, // start date given in date format 
+             "end": "2018/05/20", // could also be null
+             "startPos": 1000.00, // starting buy power
+             "ownerId": 1 // who owns/started the league
+           }
+           ```
+        * Error Response:
+           *`400`: No league exists with that invite code.
 
 10. `/api/transaction`
    * `GET`
