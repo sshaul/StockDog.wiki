@@ -271,7 +271,7 @@
            }
            ```
         * Error Response:
-           *`400`: No league exists with that invite code.
+           * `400`: No league exists with that invite code.
 
 10. `/api/transaction`
    * `GET`
