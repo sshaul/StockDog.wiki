@@ -292,7 +292,11 @@
    * `api/league/members/:id`
       * `GET`
          * URL Params: id = id of the league whose members are being queried for.
-         * Success Response: Returns list of JSON objects
+         * Success Response: Returns list of JSON objects (one object per member)
+         * *Example*:
+           ```
+           [{ "name": "memberA"},...]
+           ```
          * Error Response:
             * No members in this league.
 
