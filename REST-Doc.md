@@ -289,6 +289,13 @@
         * Error Response:
            * `400`: No league with that id exists.
 
+   * `api/league/members/:id`
+      * `GET`
+         * URL Params: id = id of the league whose members are being queried for.
+         * Success Response: Returns list of JSON objects
+         * Error Response:
+            * No members in this league.
+
 10. `/api/transaction`
    * `GET`
       * Query Params:
