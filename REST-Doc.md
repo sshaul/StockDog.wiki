@@ -250,8 +250,8 @@
          * *Example*:
             ```
             { "name": "League1", // league name
-              "start": "2018/04/20", // start date given in date format
-              "end": "2018/05/20", // could also be null
+              "start": "2018-04-20", // start date given in date format
+              "end": "2018-05-20", // could also be null
               "startPos": 1000.00, // starting buy power
               "ownerId": 1 // who owns/started the league
             }
@@ -266,8 +266,8 @@
             * *Example*:
                ```
                { "name": "League1", // league name
-                 "start": "2018/04/20", // start date given in date format
-                 "end": "2018/05/20", // could also be null
+                 "start": "2018-04-20", // start date given in date format
+                 "end": "2018-05-20", // could also be null
                  "startPos": 1000.00, // starting buy power
                  "ownerId": 1 // who owns/started the league
                }
