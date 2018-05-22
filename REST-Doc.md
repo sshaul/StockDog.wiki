@@ -280,7 +280,10 @@
          * Success Response: Returns list of JSON objects (one object per member)
          * *Example*:
            ```
-           [{ "name": "memberA"},...]
+           [{ "name": "memberA" // nickname of league member's portfolio
+              "id" : 3 // id of league member's portfolio
+              "value" : 300.32 // last calculated value of portfolio
+            },...]
            ```
          * Error Response:
             * No members in this league.
