@@ -272,6 +272,7 @@
                  "ownerId": 1 // who owns/started the league
                }
                ```
+         * Error Response: `404`: League does not exist.
 
    * `api/league/:id/members`
       * `GET`
