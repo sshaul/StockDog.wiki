@@ -4,10 +4,9 @@
 
 1. `/api/portfolio`
    * `GET`
-      * Query Params: userId = id of user to return portfolios of or leagueId = id of league the user is a part of
+      * Query Params: userId = id of user to return portfolios of
          * *Examples*:
             * `/api/portfolio?userId=1` = returns all portfolios owned by user with id 1
-            * `/api/portfolio?leagueId=1` = returns all portfolios within league with id 1
             * `/api/portfolio` = returns all portfolios of every user
       * Success Response: Returns list of JSON objects (one object per every portfolio owned by user)
       * *Example*:
@@ -24,7 +23,6 @@
              },...]
             
       * Error Response:
-         * 400: "Please provide only the userId or only the leagueId"
    * `POST`
       * Data Params: name, buyPower, userId, leagueId (optional), inviteCode (mandatory if leagueId is provided)
          * *Example*:
@@ -79,6 +77,11 @@
                ```
          * Success Response: `200 OK`
          * Error Response:
+   * `/api/portfolio/:portfolioId/value`
+      * `GET`
+         * URL params: portfolioId = the id of the portfolio whose value is to be returned
+         * Success Response: Returns list of JSON objects containing value of portfolio
+         * Error Response: 
 
 2. `/api/stock/`
    * `api/stock/:ticker/history/:length`
