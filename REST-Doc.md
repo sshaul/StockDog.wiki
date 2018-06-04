@@ -2,6 +2,8 @@
 
 > The aim of this document is to outline the different endpoints of our REST API and how to interact with them. The sections below are divided first by the endpoint, then the different methods available.
 
+> All api endpoints require a header with key: 'token'
+
 1. `/api/portfolio`
    * `GET`
       * Query Params: userId = id of user to return portfolios of
