@@ -6,14 +6,13 @@
 
 1. `/api/portfolio`
    * `GET`
-      * Query Params: userId = id of user to return portfolios of
+      * Query Params: userId = id of user to return portfolios of, or leagueId = league id from which portfolio should be returned
          * *Examples*:
             * `/api/portfolio?userId=1` = returns all portfolios owned by user with id 1
+            * `/api/portfolio?leagueId=1` = returns all portfolios within league with id 1
             * `/api/portfolio` = returns all portfolios of every user
       * Success Response: Returns list of JSON objects (one object per every portfolio owned by user)
       * *Example*:
-
-            
             [{ "id": 3, // number of shares owned by portfolio
                "buyPower": 499.45, // portfolio's remaining buying power (money not invested in any stock)
                "userId": 100, // id of user who owns the portfolio
@@ -25,6 +24,7 @@
              },...]
             
       * Error Response:
+         * None
    * `POST`
       * Data Params: name, buyPower, userId, leagueId (optional), inviteCode (mandatory if leagueId is provided)
          * *Example*:
