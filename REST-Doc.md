@@ -234,7 +234,7 @@
 
 9. `/api/league`
    * `GET`
-      * Query Params: invite = inviteCode of league to return information of
+      * Query Params: inviteCode = inviteCode of league to return information of
          * Examples:
             * /api/league?invite=R3GH13 = returns league info for league with invite code R3GH13
             * /api/portfolio = returns all leagues
