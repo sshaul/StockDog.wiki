@@ -40,8 +40,9 @@
             ```
       * Success Response: `200 OK`
       * Error Responses:
-         * 400: "Invite code was not provided to join league" - triggered when leagueId is provided but no inviteCode
-         * 400: "Invite code does not match the league's invite code" - triggered when inviteCode doesn't match the league's inviteCode
+         * `400`: "Invite code was not provided to join league" - triggered when leagueId is provided but no inviteCode
+         * `400`: "Invite code does not match the league's invite code" - triggered when inviteCode doesn't match the league's inviteCode
+         * `404`: "League does not exist"
    * `/api/portfolio/:id`
       * `GET`
          * URL Params: id = id of portfolio in database
@@ -79,6 +80,12 @@
                ```
          * Success Response: `200 OK`
          * Error Response:
+
+   *  `/api/portfolio/:id/history/now`
+      * `POST`
+         * URL params: portfolioId = the id of the portfolio whose value is to be returned
+         * Success Response: `200 OK` Returns a JSON object with the most recent portfolio value
+
    * `/api/portfolio/:portfolioId/value`
       * `GET`
          * URL params: portfolioId = the id of the portfolio whose value is to be returned
